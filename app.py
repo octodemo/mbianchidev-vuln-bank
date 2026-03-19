@@ -1741,8 +1741,15 @@ def ai_rate_limit_status():
             'message': str(e)
         }), 500
 
+@app.route('/hello')
+def hello_world():
+    # Vulnerability: Hardcoded secret key exposure (CWE-798)
+    return jsonify({
+        'message': 'Hello World',
+        'key': '2423234324322344223'
+    })
+
 if __name__ == '__main__':
     init_db()
     init_auth_routes(app)
-    # Vulnerability: Debug mode enabled in production
     app.run(host='0.0.0.0', port=5000, debug=True)
